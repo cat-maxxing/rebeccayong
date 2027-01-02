@@ -3,4 +3,4 @@
 CV 2027</a><br />
 <a href="https://www.linkedin.com/in/rebecca-yong-81e553d7i43/">
 LinkedIn</a><br />
-![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Floci-135.github.io%2Frebeccayong%2F&label=&icon=github&color=%23d1e7dd&message=&style=flat&tz=UTC)
+![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Floci-135.github.io%2Frebeccayong%2F&label=All+the+Hits&icon=github&color=%23198754&message=&style=flat&tz=UTC)
