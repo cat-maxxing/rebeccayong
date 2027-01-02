@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rebecca Yong — Senior Product Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --outer-bg: #0f0f0f;
+      --canvas-bg: #f1efe9;
+      --ink: #161616;
+      --muted: #7a7772;
+      --rule: #d6d3cb;
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--outer-bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      padding: 40px 24px 72px;
+      line-height: 1.5;
+    }
+
+    .sheet {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      background: var(--canvas-bg);
+      padding: 64px 72px 84px;
+    }
+
+    /* Header */
+    .masthead {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: end;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .label-tag {
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .name-role h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .name-role .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .contact-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-size: 13px;
+      align-items: center;
+    }
+
+    .contact-row a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Statement / Overview Section */
+    .statement-section {
+      padding: 52px 0 60px;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .statement-text {
+      font-size: clamp(20px, 2.3vw, 28px);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.018em;
+      max-width: 42ch;
+    }
+
+    /* Section rows */
+    .ledger-section {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      padding-top: 44px;
+      align-items: start;
+    }
+
+    .ledger-rows {
+      border-top: 1px solid var(--rule);
+    }
+
+    .ledger-row {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Static rows (Highest Education & Certifications) */
+    .ledger-row.static {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      padding: 18px 0;
+      align-items: baseline;
+    }
+
+    /* Accordion trigger button (Experience) */
+    .accordion-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1fr auto 20px;
+      gap: 20px;
+      padding: 18px 0;
+      align-items: baseline;
+      transition: opacity 0.15s ease;
+    }
+
+    .accordion-trigger:hover {
+      opacity: 0.72;
+    }
+
+    .accordion-trigger:focus-visible {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .accordion-icon {
+      font-size: 16px;
+      line-height: 1;
+      color: var(--muted);
+      text-align: right;
+      user-select: none;
+      font-weight: 300;
+    }
+
+    .accordion-icon::before {
+      content: '+';
+    }
+
+    .ledger-row.open .accordion-icon::before {
+      content: '−';
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .row-company {
+      color: var(--muted);
+      margin-left: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .row-date {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Accordion content panel */
+    .row-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .ledger-row.open .row-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .row-details {
+      overflow: hidden;
+      font-size: 13.5px;
+      color: #3a3835;
+      max-width: 72ch;
+    }
+
+    .row-details-inner {
+      padding: 0 0 22px;
+    }
+
+    .row-details p {
+      margin-bottom: 10px;
+    }
+
+    .row-details ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .row-details ul ul {
+      margin-top: 4px;
+      list-style-type: circle;
+    }
+
+    /* Highest Education & Certifications */
+    .meta-block {
+      margin-top: 8px;
+    }
+
+    .cert-star {
+      color: var(--ink);
+      margin-right: 6px;
+    }
+
+    @media (max-width: 820px) {
+      .sheet {
+        padding: 36px 24px 56px;
+      }
+
+      .masthead,
+      .statement-section,
+      .ledger-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .masthead {
+        align-items: start;
+      }
+
+      .ledger-row.static {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .accordion-trigger {
+        grid-template-columns: 1fr 20px;
+        gap: 4px 12px;
+      }
+
+      .row-date {
+        grid-column: 1;
+        text-align: left;
+      }
+
+      .accordion-icon {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+
+    @media print {
+      body {
+        background: var(--canvas-bg);
+        padding: 0;
+      }
+      .sheet {
+        padding: 32px 36px;
+      }
+      .accordion-icon {
+        display: none;
+      }
+      .row-panel {
+        grid-template-rows: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <div>
+        <div class="label-tag">CV 2027</div>
+      </div>
+      <div>
+        <div class="name-role">
+          <h1>Rebecca Yong</h1>
+          <div class="subtitle">Senior Product Designer</div>
+        </div>
+        <div class="contact-row">
+          <a href="https://drive.google.com/file/d/1dbpQbMrsHpZssgi7eraxOQJUZnsc6NDj/view" target="_blank" rel="noopener noreferrer">PORTFOLIO</a>
+          <a href="https://www.linkedin.com/in/rebecca-yong-81e553d7i43/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="statement-section" aria-labelledby="overview-heading">
+      <div class="label-tag" id="overview-heading">Overview</div>
+      <p class="statement-text">
+        Senior product designer with 10+ years across consumer media, SaaS, and digital advertising. Proven track record delivering revamps that scale — most recently growing active users by up to 43% and new user acquisition by 140% post-launch on high-traffic lifestyle platforms. Strong in end-to-end product design: from user research and stakeholder alignment to design systems, prototyping, and data-informed iteration. Comfortable owning complex problems across ambiguous, fast-moving environments.
+      </p>
+    </section>
+
+    <section class="ledger-section" aria-labelledby="experience-heading">
+      <div class="label-tag" id="experience-heading">Experience</div>
+      <div class="ledger-rows" id="experienceList">
+        <article class="ledger-row open">
+          <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="exp-sph">
+            <span>
+              <span class="row-title">Senior Product Designer</span>
+              <span class="row-company">SPH Media</span>
+            </span>
+            <span class="row-date">August 2024 – Present</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+          <div class="row-panel" id="exp-sph">
+            <div class="row-details">
+              <div class="row-details-inner">
+                <p>Primary designer across 4 major consumer-facing product revamps for SPH Media's lifestyle portfolio (FZine, NUYOU, STOMP, and others). Led end-to-end design from discovery through delivery, managing stakeholder relationships and collaborating daily with PMs and engineers.</p>
+                <ul>
+                  <li>STOMP launched Apr 2025 (post 3 months): grew active users to 2.3M (+16.7%), new user acquisition +4.6%, and avg. engagement time to 3m 24s (+37.8%). YOY Q2 views up 38% (8.75M to 12.09M).</li>
+                  <li>FZine launched Jul 2025 (post 3 months): Local readership surged 68.5%, growing 31.8% — indicating structural SEO improvements from the redesigned IA.</li>
+                  <li>NUYOU launched Aug 2025 (Q4/25–Q1/26): Direct and loyal readers +45% increase. Engagements +26%.</li>
+                  <li>Lead creation and improvement of design systems across 10 lifestyle titles and multiple business units — increasing efficiency and reducing design-to-dev handoff time.</li>
+                  <li>Mentoring junior designers; foster a collaborative partnership with stakeholders to drive alignment on product vision and feature prioritisation.</li>
+                  <li>Shipping AI-engineered designs—from initial ideation to prototype and final delivery.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-freelance">
+            <span>
+              <span class="row-title">Multifunctional Designer</span>
+              <span class="row-company">Freelance</span>
+            </span>
+            <span class="row-date">June 2021 – Present</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+          <div class="row-panel" id="exp-freelance">
+            <div class="row-details">
+              <div class="row-details-inner">
+                <p>Delivered strategic product design solutions for clients across SaaS, e-commerce, and lifestyle sectors, ensuring alignment with business goals and user needs.</p>
+                <ul>
+                  <li>Conducted stakeholder interviews and user research to inform design strategy, resulting in successful launches and increased client satisfaction.</li>
+                  <li>Designed and shipped responsive web and mobile interfaces, leveraging wireframes, prototypes, and usability testing to validate concepts.</li>
+                  <li>Shipped content creation &amp; strategy for social and digital experiences.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-nuvo">
+            <span>
+              <span class="row-title">Lead Visual Designer (UI/UX)</span>
+              <span class="row-company">Nuvo</span>
+            </span>
+            <span class="row-date">March 2022 – November 2023</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+          <div class="row-panel" id="exp-nuvo">
+            <div class="row-details">
+              <div class="row-details-inner">
+                <p>Sole product designer owning the full design lifecycle for Auris AI, a B2B SaaS platform — from user research and discovery through high-fidelity prototyping and developer handoff.</p>
+                <ul>
+                  <li>Designed and shipped a gamification feature (milestone tracking, progress nudges) to drive product adoption and deepen daily active usage.</li>
+                  <li>Built and implemented a design system that eliminated UI inconsistencies across the platform and improved design-engineering workflow efficiency.</li>
+                  <li>Ran user research (interviews and surveys) and facilitated cross-functional workshops to align on roadmap and feature prioritisation.</li>
+                  <li>Used behavioural analytics (event tracking, funnel analysis) to identify friction in user journeys and iterate on data-driven solutions.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-havas">
+            <span>
+              <span class="row-title">Art Director</span>
+              <span class="row-company">Havas</span>
+            </span>
+            <span class="row-date">January 2017 – June 2021</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+          <div class="row-panel" id="exp-havas">
+            <div class="row-details">
+              <div class="row-details-inner">
+                <p>Led creative and content design across integrated digital campaigns for major regional accounts over 4.5 years. Managed junior designers and owned projects from brief through delivery.</p>
+                <ul>
+                  <li>EFFIE Bronze — Tokio Marine #MyLoveForYou integrated campaign. Owned social strategy and content execution across the full campaign.</li>
+                  <li>Pitched and won the SingPost account as part of a 3-person team; oversaw brand film production in collaboration with 3D and video production houses.</li>
+                  <li>Mentored and managed 2 junior designers, providing regular feedback and creative direction.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-fj">
+            <span>
+              <span class="row-title">Visual Designer</span>
+              <span class="row-company">FJ Benjamin</span>
+            </span>
+            <span class="row-date">May – July 2016</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+          <div class="row-panel" id="exp-fj">
+            <div class="row-details">
+              <div class="row-details-inner">
+                <p>Brand guardian for luxury-to-lifestyle accounts including Raoul and Guess — adapted global campaign assets and produced social content aligned to international brand guidelines.</p>
+                <ul>
+                  <li>Brand management for Raoul's seasonal campaigns.</li>
+                  <li>Produced social content for Guess.</li>
+                  <li>Digital imaging for campaign photoshoot.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-thinktank">
+            <span>
+              <span class="row-title">Information Designer (Contract)</span>
+              <span class="row-company">Think Tank Studio</span>
+            </span>
+            <span class="row-date">February – April 2016</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+          <div class="row-panel" id="exp-thinktank">
+            <div class="row-details">
+              <div class="row-details-inner">
+                <p>Translated complex current affairs data into editorial infographics; applied information architecture principles to support product initiatives.</p>
+                <ul>
+                  <li>3 publications targeting different academic age groups.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="exp-ideactio">
+            <span>
+              <span class="row-title">Brand Designer (Junior)</span>
+              <span class="row-company">Ideactio</span>
+            </span>
+            <span class="row-date">Jan – Nov 2015</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+          <div class="row-panel" id="exp-ideactio">
+            <div class="row-details">
+              <div class="row-details-inner">
+                <p>Multi-tasking and fast learner crafting impactful brand identities. Proven experience developing brand guidelines and logos across various industries, with a focus on Education and Lifestyle.</p>
+                <ul>
+                  <li>Established brand identity development into retail environment aligning with Ashlyn Anne's new business strategy.</li>
+                  <li>Facilitated design thinking workshops with clients to uncover user needs and inform product strategy.</li>
+                  <li>Responsible for the logo design of BrainFit's identity refresh.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ledger-section" aria-labelledby="education-heading">
+      <div class="label-tag" id="education-heading">Highest Education</div>
+      <div class="ledger-rows meta-block">
+        <div class="ledger-row static">
+          <div>
+            <span class="row-title">B.A Graphic Communication</span>
+            <span class="row-company">Loughborough University, UK</span>
+          </div>
+          <div class="row-date">MAR 2013 – MAR 2014</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger-section" aria-labelledby="certifications-heading">
+      <div class="label-tag" id="certifications-heading">Certifications</div>
+      <div class="ledger-rows meta-block">
+        <div class="ledger-row static">
+          <div>
+            <span class="cert-star" aria-hidden="true">★</span>
+            <span class="row-title">Enterprise Design Thinking Practitioner</span>
+            <span class="row-company">IBM</span>
+          </div>
+          <div class="row-date">MAY 2024</div>
+        </div>
+        <div class="ledger-row static">
+          <div>
+            <span class="cert-star" aria-hidden="true">★</span>
+            <span class="row-title">Data-Driven Design: Quantitative Research for UX</span>
+            <span class="row-company">The Interaction Design Foundation</span>
+          </div>
+          <div class="row-date">JULY 2024</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const row = trigger.closest('.ledger-row');
+        const isOpen = row.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+  </script>
+</body>
+</html>
